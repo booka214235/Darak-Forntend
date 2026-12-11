@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Host Dashboard | Darak</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <h2>Dar<span>ak</span></h2>
+        <div class="nav-links">
+            <a href="index.html">Stays</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+            <a href="home.html">My Account</a>
+        </div>
+    </nav>
+
+    <div class="page">
+
+        <div class="stay-layout">
+
+            <!-- Add or edit a stay -->
+            <form id="stayForm" class="box" novalidate>
+                <h3 id="formTitle">Add a new stay</h3>
+
+                <div class="input-group">
+                    <label for="title">Title</label>
+                    <input type="text" id="title" maxlength="150" />
+                </div>
+
+                <div class="input-group">
+                    <label for="city">City</label>
+                    <input type="text" id="city" maxlength="100" />
+                </div>
+
+                <div class="input-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" rows="3"></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label for="price">Price per night (EGP)</label>
+                    <input type="number" id="price" min="1" />
+                </div>
+
+                <div class="input-group">
+                    <label for="maxGuests">Max guests</label>
+                    <input type="number" id="maxGuests" min="1" max="30" />
+                </div>
+
+                <div class="input-group">
+                    <label for="image">Image link (optional)</label>
+                    <input type="text" id="image" placeholder="images/sahel.svg" />
+                    <span class="error" id="stayErr"></span>
+                </div>
+
+                <p class="success" id="stayMsg"></p>
+                <button type="submit">Save stay</button>
+                <button type="button" id="cancelEdit" style="display:none">Cancel edit</button>
+            </form>
+
+            <!-- My stays -->
+            <div class="box">
+                <h3>My stays</h3>
+                <div id="myStays"></div>
+            </div>
+
+        </div>
+
+        <!-- Bookings on my stays -->
+        <div class="box">
+            <h3>Bookings on my stays</h3>
+            <div id="hostBookings"></div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Darak. All rights reserved.</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="host.js"></script>
+
+</body>
+</html>
