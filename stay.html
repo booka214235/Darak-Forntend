@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stay Details | Darak</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <h2>Dar<span>ak</span></h2>
+        <div class="nav-links">
+            <a href="index.html">Stays</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+            <a href="home.html">My Account</a>
+        </div>
+    </nav>
+
+    <div class="page">
+
+        <!-- Stay details will be displayed here -->
+        <div id="stayDetails">
+            <p class="placeholder">Loading stay...</p>
+        </div>
+
+        <div class="stay-layout">
+
+            <div>
+                <!-- Reviews -->
+                <div class="box">
+                    <h2>Reviews</h2>
+                    <div id="reviews"></div>
+                </div>
+
+                <!-- Write a review -->
+                <form id="reviewForm" class="box" novalidate>
+                    <h3>Write a review</h3>
+
+                    <div class="input-group">
+                        <label for="rating">Rating</label>
+                        <select id="rating">
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Good</option>
+                            <option value="3">3 - OK</option>
+                            <option value="2">2 - Bad</option>
+                            <option value="1">1 - Very bad</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="comment">Comment</label>
+                        <textarea id="comment" rows="3" maxlength="500"></textarea>
+                        <span class="error" id="reviewErr"></span>
+                    </div>
+
+                    <button type="submit">Send review</button>
+                </form>
+            </div>
+
+            <div>
+                <!-- Booking -->
+                <form id="bookingForm" class="box" novalidate>
+                    <h3>Book this stay</h3>
+
+                    <div class="input-group">
+                        <label for="checkIn">Check-in</label>
+                        <input type="date" id="checkIn" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="checkOut">Check-out</label>
+                        <input type="date" id="checkOut" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="bookingGuests">Guests</label>
+                        <input type="number" id="bookingGuests" min="1" value="1" />
+                    </div>
+
+                    <p id="totalPrice"></p>
+                    <span class="error" id="bookingErr"></span>
+                    <p class="success" id="bookingMsg"></p>
+
+                    <button type="submit">Book now</button>
+                    <p class="section-description">No online payment. You pay the host when you arrive.</p>
+                </form>
+
+                <!-- Messages with the host -->
+                <div class="box">
+                    <h3>Messages with the host</h3>
+                    <p class="section-description">Refresh the page to see new replies.</p>
+                    <div id="chatMessages"></div>
+                    <form id="chatForm" novalidate>
+                        <div class="input-group">
+                            <input type="text" id="chatInput" placeholder="Write a message..." maxlength="300" />
+                            <span class="error" id="chatErr"></span>
+                        </div>
+                        <button type="submit">Send</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Darak. All rights reserved.</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="stay.js"></script>
+
+</body>
+</html>
