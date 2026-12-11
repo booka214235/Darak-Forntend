@@ -272,8 +272,10 @@ footer {
 /* stay card picture and link */
 .stay-card img {
     width: 100%;
-    height: 160px;
+    height: 500px;
     object-fit: cover;
+    background-color: #faf6f0;
+    object-position: center;
     border-radius: 8px;
     margin-bottom: 12px;
 }
