@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Darak</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <h2>Dar<span>ak</span></h2>
+        <div class="nav-links">
+            <a href="index.html">Stays</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+            <a href="home.html">My Account</a>
+        </div>
+    </nav>
+
+    <div class="page">
+
+        <!-- Stays that wait for approval -->
+        <div class="box">
+            <h3>Stays waiting for approval</h3>
+            <p class="success" id="adminMsg"></p>
+            <div id="pendingStays"></div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; For support (MH2401263@tkh.edu.eg)</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="admin.js"></script>
+
+</body>
+</html>

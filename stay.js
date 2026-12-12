@@ -40,63 +40,6 @@ async function getStay() {
     }
 }
 
-// ===== reviews =====
-async function getReviews() {
-    const reviews = document.getElementById('reviews');
-
-    try {
-        const response = await fetch(`${API}/reviews/stay/${stayId}`);
-        const data = await response.json();
-
-        if (!data.data || data.data.length === 0) {
-            reviews.innerHTML = '<p class="placeholder">No reviews yet.</p>';
-            return;
-        }
-
-        reviews.innerHTML = '';
-        data.data.forEach(review => {
-            reviews.innerHTML += `
-                <div class="review">
-                    <strong>${esc(review.USERNAME)}</strong>
-                    <span class="rating">${'★'.repeat(review.RATING)}</span>
-                    <p>${esc(review.COMMENT)}</p>
-                </div>
-            `;
-        });
-    } catch (error) {
-        reviews.innerHTML = '<p class="error">Could not load reviews</p>';
-    }
-}
-
-document.getElementById('reviewForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    const rating = document.getElementById('rating').value;
-    const comment = document.getElementById('comment').value.trim();
-    const reviewErr = document.getElementById('reviewErr');
-
-    try {
-        const res = await fetch(`${API}/reviews`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            credentials: 'include',
-            body: JSON.stringify({ stayId, rating, comment })
-        });
-
-        const data = await res.json().catch(() => ({}));
-
-        if (res.ok) {
-            reviewErr.innerText = '';
-            document.getElementById('comment').value = '';
-            getReviews();
-        } else {
-            reviewErr.innerText = data.message || 'Review failed';
-        }
-    } catch (err) {
-        reviewErr.innerText = 'Could not connect to server. Is the backend running?';
-    }
-});
-
 // ===== booking =====
 
 // show nights and total price when the dates change
@@ -163,75 +106,6 @@ document.getElementById('bookingForm').addEventListener('submit', async (e) => {
     }
 });
 
-// ===== messages with the host =====
-// not live: new messages show when you refresh the page
-
-async function getMessages() {
-    const box = document.getElementById('chatMessages');
-    const chatErr = document.getElementById('chatErr');
-
-    try {
-        const response = await fetch(`${API}/messages/${stayId}`, { credentials: 'include' });
-
-        if (response.status === 401) {
-            chatErr.innerText = 'Log in to send a message to the host.';
-            return;
-        }
-
-        const data = await response.json();
-
-        if (data.data.length === 0) {
-            box.innerHTML = '<p class="placeholder">No messages yet.</p>';
-            return;
-        }
-
-        box.innerHTML = '';
-        data.data.forEach(message => {
-            let name = message.USERNAME;
-            if (message.ROLE === 'host') {
-                name = message.USERNAME + ' (host)';
-            }
-            box.innerHTML += `<p><strong>${esc(name)}:</strong> ${esc(message.TEXT)}</p>`;
-        });
-    } catch (err) {
-        chatErr.innerText = 'Could not load messages';
-    }
-}
-
-document.getElementById('chatForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    const input = document.getElementById('chatInput');
-    const chatErr = document.getElementById('chatErr');
-    chatErr.innerText = '';
-
-    const text = input.value.trim();
-    if (!text) {
-        chatErr.innerText = 'Write a message first';
-        return;
-    }
-
-    try {
-        const response = await fetch(`${API}/messages`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            credentials: 'include',
-            body: JSON.stringify({ stayId: stayId, text: text })
-        });
-
-        const data = await response.json();
-
-        if (response.ok) {
-            input.value = '';
-            getMessages(); // show my message
-        } else {
-            chatErr.innerText = data.message || 'Message not sent';
-        }
-    } catch (err) {
-        chatErr.innerText = 'Could not connect to server. Is the backend running?';
-    }
-});
-
 // when the page opens
 async function startPage() {
     // dates in the past can not be picked
@@ -240,8 +114,6 @@ async function startPage() {
     document.getElementById('checkOut').min = today;
 
     await getStay();
-    getReviews();
-    getMessages();
 }
 
 startPage();
