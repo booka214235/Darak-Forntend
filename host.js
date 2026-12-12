@@ -106,7 +106,7 @@ function clearForm() {
 document.getElementById('cancelEdit').addEventListener('click', clearForm);
 
 async function deleteStay(id) {
-    if (!confirm('Delete this stay? Its bookings and reviews will be deleted too.')) return;
+    if (!confirm('Delete this stay? Its bookings will be deleted too.')) return;
 
     const response = await fetch(`${API}/stays/${id}`, {
         method: 'DELETE',
