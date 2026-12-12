@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Darak | Holiday Homes in Egypt</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <h2>Dar<span>ak</span></h2>
+        <div class="nav-links">
+            <a href="index.html">Stays</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+            <a href="home.html">My Account</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1>Find Your Next Stay in Egypt</h1>
+
+        <p>
+            Chalets, flats and villas from local hosts. Prices in EGP.
+        </p>
+    </header>
+
+    <!-- Last viewed stay (from the cookie) -->
+    <section id="lastViewed" class="stays-section" style="display:none">
+        <h2>You looked at this before</h2>
+        <div id="lastViewedCard" class="stays-container"></div>
+    </section>
+
+    <!-- Available Stays -->
+    <section id="stays" class="stays-section">
+
+        <h2>Available Stays</h2>
+
+        <p class="section-description">
+            Click a stay to see the details and book it.
+        </p>
+
+        <!-- Stays will be displayed here -->
+        <div id="result" class="stays-container">
+
+            <p class="placeholder">Loading stays...</p>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p> For support (MH2401263@tkh.edu.eg)</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

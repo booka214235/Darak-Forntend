@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="container">
+  <div class="form-card home-card">
+    <h2 id="welcomeText">Loading...</h2>
+    <p id="roleText" class="section-description"></p>
+
+    <button onclick="window.location.href='index.html'">Browse Stays</button>
+    <button id="tripsBtn" style="display:none" onclick="window.location.href='trips.html'">My Trips</button>
+    <button id="hostBtn" style="display:none" onclick="window.location.href='host.html'">Host Dashboard</button>
+    <button id="adminBtn" style="display:none" onclick="window.location.href='admin.html'">Admin Dashboard</button>
+    <button id="logoutBtn" style="display:none">Logout</button>
+
+    <!-- Update account -->
+    <form id="updateForm" style="display:none; margin-top:25px; text-align:left" novalidate>
+      <h3>Update my account</h3>
+
+      <div class="input-group">
+        <label for="newName">Name</label>
+        <input type="text" id="newName" />
+      </div>
+
+      <div class="input-group">
+        <label for="currentPassword">Current password</label>
+        <input type="password" id="currentPassword" />
+      </div>
+
+      <div class="input-group">
+        <label for="newPassword">New password (leave empty to keep it)</label>
+        <input type="password" id="newPassword" />
+        <span class="error" id="updateErr"></span>
+      </div>
+
+      <button type="submit">Save</button>
+    </form>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
