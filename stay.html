@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stay Details | Darak</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <h2>Dar<span>ak</span></h2>
+        <div class="nav-links">
+            <a href="index.html">Stays</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+            <a href="home.html">My Account</a>
+        </div>
+    </nav>
+
+    <div class="page">
+
+        <!-- Stay details will be displayed here -->
+        <div id="stayDetails">
+            <p class="placeholder">Loading stay...</p>
+        </div>
+
+        <div class="stay-layout">
+
+            <div>
+                <!-- Booking -->
+                <form id="bookingForm" class="box" novalidate>
+                    <h3>Book this stay</h3>
+
+                    <div class="input-group">
+                        <label for="checkIn">Check-in</label>
+                        <input type="date" id="checkIn" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="checkOut">Check-out</label>
+                        <input type="date" id="checkOut" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="bookingGuests">Guests</label>
+                        <input type="number" id="bookingGuests" min="1" value="1" />
+                    </div>
+
+                    <p id="totalPrice"></p>
+                    <span class="error" id="bookingErr"></span>
+                    <p class="success" id="bookingMsg"></p>
+
+                    <button type="submit">Book now</button>
+                    <p class="section-description">No online payment. You pay the host when you arrive.</p>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; For support (MH2401263@tkh.edu.eg)</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="stay.js"></script>
+
+</body>
+</html>
